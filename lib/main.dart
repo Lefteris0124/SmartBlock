@@ -671,7 +671,7 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Future<void> _signInWithProvider(OAuthProvider provider) async {
+  Future<void> _signInWithGoogle() async {
     if (isCreatingAccount && requestedRoles.isEmpty) {
       _showMessage(
         isGreek ? 'Επίλεξε πρώτα τον ρόλο σου.' : 'Choose your role first.',
@@ -692,9 +692,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 .toString()
           : _authRedirectUrl;
       final launched = await Supabase.instance.client.auth.signInWithOAuth(
-        provider,
+        OAuthProvider.google,
         redirectTo: redirectTo,
-        scopes: provider == OAuthProvider.azure ? 'email' : null,
         authScreenLaunchMode: kIsWeb
             ? LaunchMode.platformDefault
             : LaunchMode.externalApplication,
@@ -732,13 +731,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _socialSignInButton({
-    required OAuthProvider provider,
     required IconData icon,
     required String label,
   }) => SizedBox(
     height: 52,
     child: OutlinedButton.icon(
-      onPressed: isBusy ? null : () => _signInWithProvider(provider),
+      onPressed: isBusy ? null : _signInWithGoogle,
       icon: Icon(icon),
       label: Text(label),
       style: OutlinedButton.styleFrom(
@@ -1036,7 +1034,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 14),
                   _socialSignInButton(
-                    provider: OAuthProvider.google,
                     icon: Icons.g_mobiledata,
                     label: isGreek
                         ? 'Συνέχεια με Google'
