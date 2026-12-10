@@ -945,6 +945,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   ),
+                  if (isCreatingAccount)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        isGreek
+                            ? 'Μπορείς να χρησιμοποιήσεις οποιοδήποτε email, προσωπικό ή εταιρικό (π.χ. email@cyta.com).'
+                            : 'You can use any email address, personal or business (for example, email@cyta.com).',
+                        style: const TextStyle(
+                          color: Color(0xFF637587),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
                   const SizedBox(height: 20),
                   Text(
                     passwordLabel,
@@ -1028,22 +1041,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     label: isGreek
                         ? 'Συνέχεια με Google'
                         : 'Continue with Google',
-                  ),
-                  const SizedBox(height: 10),
-                  _socialSignInButton(
-                    provider: OAuthProvider.apple,
-                    icon: Icons.phone_iphone_outlined,
-                    label: isGreek
-                        ? 'Συνέχεια με Apple'
-                        : 'Continue with Apple',
-                  ),
-                  const SizedBox(height: 10),
-                  _socialSignInButton(
-                    provider: OAuthProvider.azure,
-                    icon: Icons.grid_view_rounded,
-                    label: isGreek
-                        ? 'Συνέχεια με Microsoft'
-                        : 'Continue with Microsoft',
                   ),
                   if (!isCreatingAccount)
                     Align(
